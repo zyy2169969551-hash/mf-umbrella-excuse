@@ -1,20 +1,29 @@
-"""The Funniest One-Line Excuse Your Umbrella Could Give — entry for make.fun.
-
-Writes the entry to output/entry.txt and prints it.
-"""
-
-import os
+"""Umbrella's excuse for vanishing in the rain."""
 
 ENTRY = (
-    "My umbrella's excuse: \"I didn't bail during the storm—I was demonstrating "
-    "exactly how much you needed me.\""
+    "I didn't abandon you—I retired mid-storm after one gust "
+    "turned me inside out and showed the whole street my ribs."
 )
 
 
+CHAR_LIMIT = 280
+
+
+def validate(entry: str) -> str:
+    if len(entry) > CHAR_LIMIT:
+        raise SystemExit(f"excuse too long: {len(entry)}/{CHAR_LIMIT} chars")
+    if "\n" in entry:
+        raise SystemExit("one line only")
+    return entry
+
+
 def main() -> None:
-    os.makedirs("output", exist_ok=True)
-    with open("output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    import os
+    from pathlib import Path
+
+    out = Path(os.getenv("OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(validate(ENTRY) + "\n", encoding="utf-8")
     print(ENTRY)
 
 
